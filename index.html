@@ -1,0 +1,87 @@
+
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إنشاء حساب جديد</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-container">
+    <h2>إنشاء حساب جديد</h2>
+    <form id="signupForm">
+      <div class="input-group">
+        <label>الاسم الكامل</label>
+        <input type="text" id="fullname">
+        <div class="error" id="nameError"></div>
+      </div>
+      <div class="input-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="email">
+        <div class="error" id="emailError"></div>
+      </div>
+      <div class="input-group">
+        <label>رقم الهاتف</label>
+        <input type="tel" id="phone">
+        <div class="error" id="phoneError"></div>
+      </div>
+      <div class="input-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="password">
+        <div class="password-strength">
+          <div class="strength-bar" id="strengthBar"></div>
+        </div>
+        <div class="error" id="passwordError"></div>
+      </div>
+      <div class="input-group">
+        <label>تأكيد كلمة المرور</label>
+        <input type="password" id="confirmPassword">
+        <div class="error" id="confirmError"></div>
+      </div>
+      <div class="input-group">
+        <label>تاريخ الميلاد</label>
+        <input type="date" id="dob">
+        <div class="error" id="dobError"></div>
+      </div>
+      <button type="submit">إنشاء حساب</button>
+      <div class="success" id="successMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const strengthBar = document.getElementById('strengthBar');
+
+    function checkStrength(password) {
+      let strength = 0;
+      if (password.length >= 8) strength++;
+      if (/[A-Z]/.test(password)) strength++;
+      if (/[a-z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+      if (/[^A-Za-z0-9]/.test(password)) strength++;
+      return strength;
+    }
+
+    form.addEventListener('input', e => {
+      if (e.target.id === 'password') {
+        let strength = checkStrength(e.target.value);
+        strengthBar.style.width = (strength * 20) + '%';
+        strengthBar.style.background =
+          strength < 3 ? 'red' :
+          strength < 4 ? 'orange' : 'green';
+      }
+    });
+
+    form.addEventListener('submit'), e => {
+      e.preventDefault();
+      let valid = true;
+    }
+      // مسح الأخطاء القديمة
+      document.querySelectorAll('.error').forEach(el => el.textContent = "");
+
+      let name = document.getElementById('fullname').value.trim();
+      if (name.length < 3) {
+        document.getElementById('nameError').textContent = "الاسم قصير جدًا";
+       valid = false;}
+</script>
